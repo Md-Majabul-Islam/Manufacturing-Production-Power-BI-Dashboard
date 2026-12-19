@@ -1,0 +1,43 @@
+table DimPlant
+	lineageTag: f3cbadab-f4da-4316-8a5d-1dae5371702d
+
+	column PlantID
+		dataType: string
+		lineageTag: 5005b355-a485-459e-b6f6-b8a34fcdbe95
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column PlantName
+		dataType: string
+		lineageTag: 23593dcc-794b-49d2-bd6b-5eb8c460318f
+		summarizeBy: none
+		sourceColumn: PlantName
+
+	column City
+		dataType: string
+		lineageTag: e393c4d7-5b39-4750-a4ae-4a146ee846c3
+		summarizeBy: none
+		sourceColumn: City
+
+	column Region
+		dataType: string
+		lineageTag: 61894e46-38c9-47d4-bca9-1457355458a0
+		summarizeBy: none
+		sourceColumn: Region
+
+	column CapacityUnitsPerDay
+		dataType: int64
+		lineageTag: 13bb6dba-2c78-4d6f-8425-14119f3e18a0
+		summarizeBy: none
+		sourceColumn: CapacityUnitsPerDay
+
+	partition DimPlant = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimPlant.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PlantID", type text}, {"PlantName", type text}, {"City", type text}, {"Region", type text}, {"CapacityUnitsPerDay", Int64.Type}}, "en-US")
+				in
+				    Typed
+

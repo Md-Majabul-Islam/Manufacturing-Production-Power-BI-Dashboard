@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Manufacturing Production"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6a76c79-5f3c-4d16-baa1-f227f1586e10"
+  }
+}

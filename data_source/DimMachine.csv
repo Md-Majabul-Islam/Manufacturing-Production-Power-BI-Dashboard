@@ -1,0 +1,33 @@
+MachineID,MachineName,MachineType,LineID,Manufacturer,InstallYear
+MC001,Injection Press 001,Injection Press,LN01,Fanuc,2013
+MC002,CNC Machine 002,CNC Machine,LN01,Krones,2017
+MC003,Conveyor 003,Conveyor,LN01,Fanuc,2016
+MC004,Packing Machine 004,Packing Machine,LN01,Siemens,2023
+MC005,Injection Press 005,Injection Press,LN02,Bosch,2019
+MC006,CNC Machine 006,CNC Machine,LN02,Fanuc,2021
+MC007,Conveyor 007,Conveyor,LN02,Fanuc,2017
+MC008,Packing Machine 008,Packing Machine,LN02,Fanuc,2014
+MC009,Injection Press 009,Injection Press,LN03,Siemens,2018
+MC010,CNC Machine 010,CNC Machine,LN03,Krones,2012
+MC011,Conveyor 011,Conveyor,LN03,Krones,2021
+MC012,Packing Machine 012,Packing Machine,LN03,Haas,2019
+MC013,Injection Press 013,Injection Press,LN04,Siemens,2021
+MC014,CNC Machine 014,CNC Machine,LN04,Bosch,2016
+MC015,Conveyor 015,Conveyor,LN04,Siemens,2023
+MC016,Packing Machine 016,Packing Machine,LN04,Fanuc,2022
+MC017,Injection Press 017,Injection Press,LN05,Bosch,2021
+MC018,CNC Machine 018,CNC Machine,LN05,Bosch,2014
+MC019,Conveyor 019,Conveyor,LN05,Haas,2017
+MC020,Packing Machine 020,Packing Machine,LN05,Fanuc,2012
+MC021,Injection Press 021,Injection Press,LN06,Fanuc,2013
+MC022,CNC Machine 022,CNC Machine,LN06,Bosch,2020
+MC023,Conveyor 023,Conveyor,LN06,Krones,2020
+MC024,Packing Machine 024,Packing Machine,LN06,Haas,2023
+MC025,Injection Press 025,Injection Press,LN07,Fanuc,2015
+MC026,CNC Machine 026,CNC Machine,LN07,Krones,2016
+MC027,Conveyor 027,Conveyor,LN07,Siemens,2017
+MC028,Packing Machine 028,Packing Machine,LN07,Bosch,2014
+MC029,Injection Press 029,Injection Press,LN08,Fanuc,2013
+MC030,CNC Machine 030,CNC Machine,LN08,Bosch,2017
+MC031,Conveyor 031,Conveyor,LN08,Haas,2014
+MC032,Packing Machine 032,Packing Machine,LN08,Fanuc,2020

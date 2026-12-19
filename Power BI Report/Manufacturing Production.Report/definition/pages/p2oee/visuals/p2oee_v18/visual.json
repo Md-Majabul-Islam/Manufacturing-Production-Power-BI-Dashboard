@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2oee_v18",
+  "position": {
+    "x": 645,
+    "y": 202,
+    "z": 19000,
+    "height": 250,
+    "width": 620,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLine"
+                    }
+                  },
+                  "Property": "LineName"
+                }
+              },
+              "queryRef": "DimLine.LineName",
+              "nativeQueryRef": "LineName",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactProduction"
+                    }
+                  },
+                  "Property": "Total Produced"
+                }
+              },
+              "queryRef": "FactProduction.Total Produced",
+              "nativeQueryRef": "Total Produced"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactProduction"
+                    }
+                  },
+                  "Property": "Availability"
+                }
+              },
+              "queryRef": "FactProduction.Availability",
+              "nativeQueryRef": "Availability",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactProduction"
+                    }
+                  },
+                  "Property": "Performance"
+                }
+              },
+              "queryRef": "FactProduction.Performance",
+              "nativeQueryRef": "Performance"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line Availability vs Performance (bubble = output)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

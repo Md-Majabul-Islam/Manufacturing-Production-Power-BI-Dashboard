@@ -1,0 +1,5 @@
+expression DataFolder = "D:\Majabul Optional Activity\Personal Project\Manufacturing Production Power BI Dashboard\data_source" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7dbccd3c-bca6-4e65-bab8-c56a28a118ea
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,31 @@
+table DimDefectType
+	lineageTag: 860957da-0eb1-42bf-8c8e-282b919aa66c
+
+	column DefectID
+		dataType: string
+		lineageTag: 116f1aa5-3b24-48f0-a751-5b59f1602f44
+		summarizeBy: none
+		sourceColumn: DefectID
+
+	column DefectType
+		dataType: string
+		lineageTag: e2e6eaa2-3046-45ef-8920-4e4bfacfd129
+		summarizeBy: none
+		sourceColumn: DefectType
+
+	column Severity
+		dataType: string
+		lineageTag: e6e76b58-4478-4f64-875e-f08e58c63e2d
+		summarizeBy: none
+		sourceColumn: Severity
+
+	partition DimDefectType = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimDefectType.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DefectID", type text}, {"DefectType", type text}, {"Severity", type text}}, "en-US")
+				in
+				    Typed
+

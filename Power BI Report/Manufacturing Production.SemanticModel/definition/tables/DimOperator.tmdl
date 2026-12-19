@@ -1,0 +1,44 @@
+table DimOperator
+	lineageTag: bf57d322-17e2-4d9a-90c0-0d00575c91d1
+
+	column OperatorID
+		dataType: string
+		lineageTag: 44bb3689-0fb6-469f-ada3-fd962be4d572
+		summarizeBy: none
+		sourceColumn: OperatorID
+
+	column OperatorName
+		dataType: string
+		lineageTag: a533cda1-8c20-4104-a657-2e4b277842f7
+		summarizeBy: none
+		sourceColumn: OperatorName
+
+	column PlantID
+		dataType: string
+		lineageTag: ffa94025-95eb-4f25-9a26-a76eb4fbc9eb
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column SkillLevel
+		dataType: string
+		lineageTag: b64f8881-fdbe-4344-94b8-4538ba8938ee
+		summarizeBy: none
+		sourceColumn: SkillLevel
+
+	column JoinDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 297f97f2-b73a-4c01-9c92-2cbadfde7af5
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+	partition DimOperator = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimOperator.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"OperatorID", type text}, {"OperatorName", type text}, {"PlantID", type text}, {"SkillLevel", type text}, {"JoinDate", type date}}, "en-US")
+				in
+				    Typed
+

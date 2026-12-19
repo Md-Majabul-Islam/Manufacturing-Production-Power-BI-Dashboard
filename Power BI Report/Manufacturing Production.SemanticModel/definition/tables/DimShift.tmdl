@@ -1,0 +1,43 @@
+table DimShift
+	lineageTag: 530412ea-4736-4ef6-9ba7-f63cabf6832b
+
+	column ShiftID
+		dataType: string
+		lineageTag: 0c64255f-5fa3-4a8d-a5ac-95861651af0c
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+	column ShiftName
+		dataType: string
+		lineageTag: 666fc5c8-60e8-4ca6-83c7-9674fafe3354
+		summarizeBy: none
+		sourceColumn: ShiftName
+
+	column StartTime
+		dataType: string
+		lineageTag: 6516ff47-9c75-4da3-8d7f-a2d32b92b85a
+		summarizeBy: none
+		sourceColumn: StartTime
+
+	column EndTime
+		dataType: string
+		lineageTag: 1012bcf3-d396-4d90-bee0-d879d13dd432
+		summarizeBy: none
+		sourceColumn: EndTime
+
+	column PlannedMinutes
+		dataType: int64
+		lineageTag: 9fb88cd4-c10c-431a-be18-39cf6c48f8b8
+		summarizeBy: none
+		sourceColumn: PlannedMinutes
+
+	partition DimShift = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimShift.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ShiftID", type text}, {"ShiftName", type text}, {"StartTime", type text}, {"EndTime", type text}, {"PlannedMinutes", Int64.Type}}, "en-US")
+				in
+				    Typed
+

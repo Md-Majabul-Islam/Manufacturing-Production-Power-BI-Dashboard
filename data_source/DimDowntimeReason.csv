@@ -1,0 +1,11 @@
+ReasonID,Reason,Category
+DR01,Mechanical Breakdown,Unplanned
+DR02,Electrical Fault,Unplanned
+DR03,Material Shortage,Unplanned
+DR04,Changeover,Planned
+DR05,Planned Maintenance,Planned
+DR06,Quality Hold,Unplanned
+DR07,Operator Absence,Unplanned
+DR08,Power Outage,Unplanned
+DR09,Tool Change,Planned
+DR10,Cleaning,Planned

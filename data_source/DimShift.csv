@@ -1,0 +1,4 @@
+ShiftID,ShiftName,StartTime,EndTime,PlannedMinutes
+A,Morning,06:00,14:00,480
+B,Evening,14:00,22:00,480
+C,Night,22:00,06:00,480

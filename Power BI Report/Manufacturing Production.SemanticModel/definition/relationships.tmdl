@@ -1,0 +1,68 @@
+relationship 0a058716-c242-4d4c-9fd8-38929dbfad02
+	fromColumn: FactProduction.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 18685e3c-dd36-4b6f-95cc-65a7e214c920
+	fromColumn: FactProduction.ShiftID
+	toColumn: DimShift.ShiftID
+
+relationship ac840b84-0233-4276-97de-eb63c67ee6d9
+	fromColumn: FactProduction.PlantID
+	toColumn: DimPlant.PlantID
+
+relationship 9c060c49-7357-42da-ae30-49a7ffc1e17c
+	fromColumn: FactProduction.LineID
+	toColumn: DimLine.LineID
+
+relationship 5fce9d87-3e8b-433b-aff3-40ced28a9da0
+	fromColumn: FactProduction.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship 56c80995-a85a-4e32-9016-7c19b0406c70
+	fromColumn: FactProduction.OperatorID
+	toColumn: DimOperator.OperatorID
+
+relationship f1cd3d7a-1606-4d9d-ac34-3bfdf405cbf7
+	fromColumn: FactDowntime.DateKey
+	toColumn: DimDate.DateKey
+
+relationship e51176c1-d437-4d83-bd4a-16616418d838
+	fromColumn: FactDowntime.ShiftID
+	toColumn: DimShift.ShiftID
+
+relationship 441e4591-e3f2-4572-85be-01d005c0686e
+	fromColumn: FactDowntime.PlantID
+	toColumn: DimPlant.PlantID
+
+relationship 49e403b1-21b8-4702-af48-0c3961bda15c
+	fromColumn: FactDowntime.LineID
+	toColumn: DimLine.LineID
+
+relationship e23bd99e-1164-4a77-a49a-b1abb21697e4
+	fromColumn: FactDowntime.MachineID
+	toColumn: DimMachine.MachineID
+
+relationship 640f3eac-4ac6-43c3-81d9-ca3559cf65ed
+	fromColumn: FactDowntime.ReasonID
+	toColumn: DimDowntimeReason.ReasonID
+
+relationship 71fc2e36-4dcf-4216-83ba-d0c5bf21bdea
+	fromColumn: FactQuality.DateKey
+	toColumn: DimDate.DateKey
+
+relationship ab103a00-31bd-4409-a43c-d0da1bde0f97
+	fromColumn: FactQuality.ShiftID
+	toColumn: DimShift.ShiftID
+
+relationship e7c696c5-ab04-4573-b7ba-eabb719d5715
+	fromColumn: FactQuality.LineID
+	toColumn: DimLine.LineID
+
+relationship df81cf68-c0a3-4ba1-b24f-8ed66a753c97
+	fromColumn: FactQuality.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship 36e1b0e9-a631-4197-8b6f-1425b4cf08d6
+	fromColumn: FactQuality.DefectID
+	toColumn: DimDefectType.DefectID
+

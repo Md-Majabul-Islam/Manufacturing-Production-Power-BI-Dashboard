@@ -1,0 +1,190 @@
+table FactProduction
+	lineageTag: b913285c-0882-45a9-837f-fb3aac70f9e5
+
+	measure 'Total Produced' = SUM(FactProduction[ProducedQty])
+		formatString: #,0
+		lineageTag: 58226d80-1ef6-47f1-b003-489e9f399e55
+
+	measure 'Planned Qty' = SUM(FactProduction[PlannedQty])
+		formatString: #,0
+		lineageTag: 9d17cb66-6e21-4347-899f-3d760500d0c6
+
+	measure 'Good Qty' = SUM(FactProduction[GoodQty])
+		formatString: #,0
+		lineageTag: 0b3efc89-77c7-47a3-b234-b91664b7e1bb
+
+	measure 'Reject Qty' = SUM(FactProduction[RejectQty])
+		formatString: #,0
+		lineageTag: 82b53eb1-dca2-49bd-bdbc-f2c4d5ba3dac
+
+	measure 'Plan Attainment %' = DIVIDE([Total Produced], [Planned Qty])
+		formatString: 0.0%
+		lineageTag: 1787dc24-c4e3-4f5f-9c34-dcd98b88b560
+
+	measure 'Scrap Rate %' = DIVIDE([Reject Qty], [Total Produced])
+		formatString: 0.00%
+		lineageTag: a3c72dfe-f140-49af-b32c-5b49c2a66da3
+
+	measure Availability = DIVIDE(SUM(FactProduction[RunTimeMin]), SUM(FactProduction[PlannedTimeMin]))
+		formatString: 0.0%
+		lineageTag: 6b1dd3bc-4b0a-4fb0-97da-86c20c09e37d
+
+	measure Performance = DIVIDE(SUMX(FactProduction, FactProduction[ProducedQty] * FactProduction[IdealCycleTimeSec] / 60), SUM(FactProduction[RunTimeMin]))
+		formatString: 0.0%
+		lineageTag: 277c41fd-f43d-4895-af4b-450d25446f6b
+
+	measure Quality = DIVIDE([Good Qty], [Total Produced])
+		formatString: 0.0%
+		lineageTag: c69dba84-2a1a-4588-88f7-e18271049c70
+
+	measure OEE = [Availability] * [Performance] * [Quality]
+		formatString: 0.0%
+		lineageTag: a5fd5b8c-2033-4a8f-9a39-5256a8997328
+
+	measure 'OEE Target' = 0.85
+		formatString: 0.0%
+		lineageTag: 5d792a49-ae3f-4c19-a5d7-4af996a5cb86
+
+	measure 'OEE Max' = 1
+		formatString: 0.0%
+		lineageTag: 08535610-7416-4d00-b4b5-8a149b8d8911
+
+	measure 'OEE Min' = 0
+		formatString: 0.0%
+		lineageTag: c5968ef2-1075-407b-8c97-7f9928b5485c
+
+	measure 'Revenue USD' = SUMX(FactProduction, FactProduction[GoodQty] * RELATED(DimProduct[UnitPriceUSD]))
+		formatString: \$#,0
+		lineageTag: 03da762f-7ae1-4163-8254-7ee941eb5bc7
+
+	measure 'Production Cost USD' = SUMX(FactProduction, FactProduction[ProducedQty] * RELATED(DimProduct[UnitCostUSD]))
+		formatString: \$#,0
+		lineageTag: 2406d9b0-d8af-46bd-8e26-d47b80a44ec4
+
+	measure 'Scrap Cost USD' = SUMX(FactProduction, FactProduction[RejectQty] * RELATED(DimProduct[UnitCostUSD]))
+		formatString: \$#,0
+		lineageTag: e586980b-8cfa-468c-b6f1-8f3d4792103b
+
+	measure 'Energy kWh per Unit' = DIVIDE(SUM(FactProduction[EnergyKWh]), [Total Produced])
+		formatString: 0.000
+		lineageTag: b23948b5-ebff-484d-bc4f-4496c800ead9
+
+	column BatchID
+		dataType: string
+		isHidden
+		lineageTag: 748a7ee6-712e-439b-a8a3-6c2d583f7b19
+		summarizeBy: none
+		sourceColumn: BatchID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 8a8494cc-e995-49fc-96a9-66382ca24823
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: dd33e820-4b27-4bff-9dce-a4d46bf1a048
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+	column PlantID
+		dataType: string
+		isHidden
+		lineageTag: 199242fe-3218-4fa7-b584-22b26d66cac5
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column LineID
+		dataType: string
+		isHidden
+		lineageTag: 2d6c8494-8238-4e80-ac73-3d7dd404c6d0
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column ProductID
+		dataType: string
+		isHidden
+		lineageTag: 1f842992-fb64-4690-8abc-8f9658fcd3ab
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column OperatorID
+		dataType: string
+		isHidden
+		lineageTag: 61dee0ed-127a-4f7e-abcc-824ead11f8f3
+		summarizeBy: none
+		sourceColumn: OperatorID
+
+	column PlannedQty
+		dataType: int64
+		lineageTag: 6c1d81f8-3068-4921-ba51-ae84ea35e7d0
+		summarizeBy: sum
+		sourceColumn: PlannedQty
+
+	column ProducedQty
+		dataType: int64
+		lineageTag: 7e7ad05f-a935-4f2c-a12a-dc5cc5403d1f
+		summarizeBy: sum
+		sourceColumn: ProducedQty
+
+	column GoodQty
+		dataType: int64
+		lineageTag: 7bbafa6c-8015-4c20-8537-607b2ed5226e
+		summarizeBy: sum
+		sourceColumn: GoodQty
+
+	column RejectQty
+		dataType: int64
+		lineageTag: e39fa630-8d37-4f3f-95f3-e7aea7920bc1
+		summarizeBy: sum
+		sourceColumn: RejectQty
+
+	column PlannedTimeMin
+		dataType: int64
+		lineageTag: 7244f1ca-e255-4636-9726-3a58504cdd63
+		summarizeBy: sum
+		sourceColumn: PlannedTimeMin
+
+	column DowntimeMin
+		dataType: int64
+		lineageTag: 59939850-34b3-45b7-ad0f-1ed5b12c654e
+		summarizeBy: sum
+		sourceColumn: DowntimeMin
+
+	column RunTimeMin
+		dataType: int64
+		lineageTag: d0c6745c-648d-4ae7-9fcd-535b48df1910
+		summarizeBy: sum
+		sourceColumn: RunTimeMin
+
+	column IdealCycleTimeSec
+		dataType: int64
+		lineageTag: 0ee34862-e82a-4c3f-9efb-20f25ee7092f
+		summarizeBy: sum
+		sourceColumn: IdealCycleTimeSec
+
+	column EnergyKWh
+		dataType: double
+		lineageTag: 85c5bb66-9e3f-4214-935c-c3f80e178606
+		summarizeBy: sum
+		sourceColumn: EnergyKWh
+
+	column RawMaterialKg
+		dataType: double
+		lineageTag: 42a847f6-2aff-4eb1-9506-ce825ec2f5f3
+		summarizeBy: sum
+		sourceColumn: RawMaterialKg
+
+	partition FactProduction = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactProduction.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"DateKey", Int64.Type}, {"ShiftID", type text}, {"PlantID", type text}, {"LineID", type text}, {"ProductID", type text}, {"OperatorID", type text}, {"PlannedQty", Int64.Type}, {"ProducedQty", Int64.Type}, {"GoodQty", Int64.Type}, {"RejectQty", Int64.Type}, {"PlannedTimeMin", Int64.Type}, {"DowntimeMin", Int64.Type}, {"RunTimeMin", Int64.Type}, {"IdealCycleTimeSec", Int64.Type}, {"EnergyKWh", type number}, {"RawMaterialKg", type number}}, "en-US")
+				in
+				    Typed
+

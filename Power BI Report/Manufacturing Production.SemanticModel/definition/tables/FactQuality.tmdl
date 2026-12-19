@@ -1,0 +1,72 @@
+table FactQuality
+	lineageTag: de719d3b-7b14-466e-a515-6eadd94b4a61
+
+	measure 'Defect Qty' = CALCULATE(SUM(FactQuality[DefectQty]), TREATAS(VALUES(DimPlant[PlantID]), DimLine[PlantID]))
+		formatString: #,0
+		lineageTag: e37d22f2-34b4-44a6-9548-6056143dd739
+
+	column DefectRecordID
+		dataType: int64
+		isHidden
+		lineageTag: 0d2e1059-6d83-43af-9661-0667c644127b
+		summarizeBy: none
+		sourceColumn: DefectRecordID
+
+	column BatchID
+		dataType: string
+		isHidden
+		lineageTag: 6bb2dc9f-c673-4b0d-b76b-26332c642c5d
+		summarizeBy: none
+		sourceColumn: BatchID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: de6f8626-de6a-4358-9e72-05ce214f0c86
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: 62305c3c-2c62-45c3-8f75-a42223527604
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+	column LineID
+		dataType: string
+		isHidden
+		lineageTag: 34ee1026-451b-4691-b1a1-36d22edbd856
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column ProductID
+		dataType: string
+		isHidden
+		lineageTag: f7e4d3bf-648c-4c70-bc09-3a2e0ee0a197
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column DefectID
+		dataType: string
+		isHidden
+		lineageTag: b9c353f4-ba42-4b45-80f4-fa5be927cb41
+		summarizeBy: none
+		sourceColumn: DefectID
+
+	column DefectQty
+		dataType: int64
+		lineageTag: 423f24d8-0838-4c13-9d97-cefad7614d4d
+		summarizeBy: sum
+		sourceColumn: DefectQty
+
+	partition FactQuality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactQuality.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DefectRecordID", Int64.Type}, {"BatchID", type text}, {"DateKey", Int64.Type}, {"ShiftID", type text}, {"LineID", type text}, {"ProductID", type text}, {"DefectID", type text}, {"DefectQty", Int64.Type}}, "en-US")
+				in
+				    Typed
+

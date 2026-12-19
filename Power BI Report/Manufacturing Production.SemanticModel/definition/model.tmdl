@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "DimDate", "DimPlant", "DimLine", "DimMachine", "DimProduct", "DimShift", "DimOperator", "DimDefectType", "DimDowntimeReason", "FactProduction", "FactDowntime", "FactQuality"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DimDate
+ref table DimPlant
+ref table DimLine
+ref table DimMachine
+ref table DimProduct
+ref table DimShift
+ref table DimOperator
+ref table DimDefectType
+ref table DimDowntimeReason
+ref table FactProduction
+ref table FactDowntime
+ref table FactQuality
+

@@ -1,0 +1,9 @@
+LineID,LineName,PlantID,LineType,CommissionYear
+LN01,Line 1,PL01,Assembly,2020
+LN02,Line 2,PL01,Molding,2016
+LN03,Line 3,PL01,Molding,2021
+LN04,Line 4,PL02,Assembly,2019
+LN05,Line 5,PL02,Assembly,2013
+LN06,Line 6,PL03,Molding,2022
+LN07,Line 7,PL03,Packaging,2020
+LN08,Line 8,PL03,Packaging,2020

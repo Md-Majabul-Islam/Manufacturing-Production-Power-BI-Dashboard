@@ -1,0 +1,9 @@
+DefectID,DefectType,Severity
+DF01,Short Shot,Major
+DF02,Flash,Minor
+DF03,Warpage,Major
+DF04,Sink Mark,Minor
+DF05,Color Variation,Minor
+DF06,Crack,Critical
+DF07,Dimension Out of Spec,Critical
+DF08,Contamination,Major

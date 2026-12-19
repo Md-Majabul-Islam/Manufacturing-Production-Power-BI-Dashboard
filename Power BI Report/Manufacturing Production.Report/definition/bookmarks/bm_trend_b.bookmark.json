@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Table View",
+  "name": "bm_trend_b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p2_trend_chart",
+      "p2_trend_table"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p2oee",
+    "sections": {
+      "p2oee": {
+        "visualContainers": {
+          "p2_trend_table": {
+            "singleVisual": {
+              "visualType": "tableEx"
+            }
+          },
+          "p2_trend_chart": {
+            "singleVisual": {
+              "visualType": "lineChart",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

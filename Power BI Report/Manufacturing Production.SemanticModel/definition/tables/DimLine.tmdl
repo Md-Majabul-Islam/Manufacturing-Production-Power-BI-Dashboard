@@ -1,0 +1,43 @@
+table DimLine
+	lineageTag: 5cfe242e-670a-4e93-b83e-ed31201f5548
+
+	column LineID
+		dataType: string
+		lineageTag: ae789394-3f2f-4048-97e8-27e95fd6e8c3
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column LineName
+		dataType: string
+		lineageTag: 5ebe19d7-0cf7-4a55-8bed-80a3e0a4ab24
+		summarizeBy: none
+		sourceColumn: LineName
+
+	column PlantID
+		dataType: string
+		lineageTag: 49fb2590-72e6-4047-8841-802e1589c9aa
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column LineType
+		dataType: string
+		lineageTag: 39493c4a-c953-40e8-864d-3972221c4a6b
+		summarizeBy: none
+		sourceColumn: LineType
+
+	column CommissionYear
+		dataType: int64
+		lineageTag: 8bc1fd1e-965a-4bbd-9a31-e23cab194c50
+		summarizeBy: none
+		sourceColumn: CommissionYear
+
+	partition DimLine = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimLine.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"LineID", type text}, {"LineName", type text}, {"PlantID", type text}, {"LineType", type text}, {"CommissionYear", Int64.Type}}, "en-US")
+				in
+				    Typed
+

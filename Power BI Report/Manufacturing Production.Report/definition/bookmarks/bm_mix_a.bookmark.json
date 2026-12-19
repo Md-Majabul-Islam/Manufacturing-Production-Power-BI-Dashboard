@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "By Category",
+  "name": "bm_mix_a",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p1_mix_category",
+      "p1_mix_product"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p1exec",
+    "sections": {
+      "p1exec": {
+        "visualContainers": {
+          "p1_mix_category": {
+            "singleVisual": {
+              "visualType": "donutChart"
+            }
+          },
+          "p1_mix_product": {
+            "singleVisual": {
+              "visualType": "treemap",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

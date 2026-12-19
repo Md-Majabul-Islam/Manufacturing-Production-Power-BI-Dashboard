@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p3down_v19",
+  "position": {
+    "x": 645,
+    "y": 462,
+    "z": 20000,
+    "height": 224,
+    "width": 620,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMachine"
+                    }
+                  },
+                  "Property": "MachineName"
+                }
+              },
+              "queryRef": "DimMachine.MachineName",
+              "nativeQueryRef": "MachineName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMachine"
+                    }
+                  },
+                  "Property": "MachineType"
+                }
+              },
+              "queryRef": "DimMachine.MachineType",
+              "nativeQueryRef": "MachineType"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDowntime"
+                    }
+                  },
+                  "Property": "Downtime Hours"
+                }
+              },
+              "queryRef": "FactDowntime.Downtime Hours",
+              "nativeQueryRef": "Downtime Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDowntime"
+                    }
+                  },
+                  "Property": "Downtime Events"
+                }
+              },
+              "queryRef": "FactDowntime.Downtime Events",
+              "nativeQueryRef": "Downtime Events"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDowntime"
+                    }
+                  },
+                  "Property": "MTTR Min"
+                }
+              },
+              "queryRef": "FactDowntime.MTTR Min",
+              "nativeQueryRef": "MTTR Min"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactDowntime"
+                  }
+                },
+                "Property": "Downtime Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Machine Downtime Ranking'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

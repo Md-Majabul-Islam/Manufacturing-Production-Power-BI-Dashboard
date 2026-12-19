@@ -1,0 +1,49 @@
+table DimMachine
+	lineageTag: f44f74b9-0df9-48ff-a404-aa2c98d45bab
+
+	column MachineID
+		dataType: string
+		lineageTag: 6869f7d2-4bd1-4443-82d0-8c01c0fbaf76
+		summarizeBy: none
+		sourceColumn: MachineID
+
+	column MachineName
+		dataType: string
+		lineageTag: 34ce6122-9f43-4455-babe-96868f8ff998
+		summarizeBy: none
+		sourceColumn: MachineName
+
+	column MachineType
+		dataType: string
+		lineageTag: 57645047-21aa-48b8-9172-c044ac794e65
+		summarizeBy: none
+		sourceColumn: MachineType
+
+	column LineID
+		dataType: string
+		lineageTag: e695bd9d-3b2c-4829-a47d-a772d39e22ae
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column Manufacturer
+		dataType: string
+		lineageTag: ca905ebb-6812-4173-bd74-e31be66b1b0e
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+	column InstallYear
+		dataType: int64
+		lineageTag: f0e6440d-5518-4601-be74-992aace9559a
+		summarizeBy: none
+		sourceColumn: InstallYear
+
+	partition DimMachine = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimMachine.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MachineID", type text}, {"MachineName", type text}, {"MachineType", type text}, {"LineID", type text}, {"Manufacturer", type text}, {"InstallYear", Int64.Type}}, "en-US")
+				in
+				    Typed
+

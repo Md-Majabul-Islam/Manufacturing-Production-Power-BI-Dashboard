@@ -1,0 +1,84 @@
+table FactDowntime
+	lineageTag: 5b6ead86-ab30-4a90-83e1-d758581c7f15
+
+	measure 'Downtime Hours' = DIVIDE(SUM(FactDowntime[DurationMin]), 60)
+		formatString: #,0
+		lineageTag: 18d4140c-bbdc-4d86-9533-5aed088d09b4
+
+	measure 'Unplanned Downtime Hours' = CALCULATE([Downtime Hours], DimDowntimeReason[Category] = "Unplanned")
+		formatString: #,0
+		lineageTag: b429d57b-08bb-493f-8a66-ec0b0e753481
+
+	measure 'Downtime Events' = COUNTROWS(FactDowntime)
+		formatString: #,0
+		lineageTag: 9943d97c-5b77-436d-8d90-dacd155ff552
+
+	measure 'MTTR Min' = CALCULATE(DIVIDE(SUM(FactDowntime[DurationMin]), COUNTROWS(FactDowntime)), DimDowntimeReason[Category] = "Unplanned")
+		formatString: 0.0
+		lineageTag: bcc005cd-fcdd-4815-affb-76c35132fddf
+
+	column DowntimeID
+		dataType: int64
+		isHidden
+		lineageTag: b864af0d-e6c5-4c56-9fb4-da9b0fbbc134
+		summarizeBy: none
+		sourceColumn: DowntimeID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 70ee3623-3cbe-414a-b623-8d84324676c5
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: 73a832f0-cf2e-4140-97a6-a73458c98633
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+	column PlantID
+		dataType: string
+		isHidden
+		lineageTag: 9653c222-c17f-4f58-818b-852c3e30f914
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column LineID
+		dataType: string
+		isHidden
+		lineageTag: b5ad168d-206c-41d7-b80c-4c95f6591797
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column MachineID
+		dataType: string
+		isHidden
+		lineageTag: 8cd19064-b1f6-4deb-8bdf-a4a5e9ea6de5
+		summarizeBy: none
+		sourceColumn: MachineID
+
+	column ReasonID
+		dataType: string
+		isHidden
+		lineageTag: 021ddb08-2430-468b-a07b-ade37c38d409
+		summarizeBy: none
+		sourceColumn: ReasonID
+
+	column DurationMin
+		dataType: int64
+		lineageTag: 227640f4-7d86-482b-a7ed-ebb7bd8c575b
+		summarizeBy: sum
+		sourceColumn: DurationMin
+
+	partition FactDowntime = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactDowntime.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DowntimeID", Int64.Type}, {"DateKey", Int64.Type}, {"ShiftID", type text}, {"PlantID", type text}, {"LineID", type text}, {"MachineID", type text}, {"ReasonID", type text}, {"DurationMin", Int64.Type}}, "en-US")
+				in
+				    Typed
+

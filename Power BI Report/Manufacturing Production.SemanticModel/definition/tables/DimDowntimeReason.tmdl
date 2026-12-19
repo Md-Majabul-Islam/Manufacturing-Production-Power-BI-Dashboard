@@ -1,0 +1,31 @@
+table DimDowntimeReason
+	lineageTag: e03e3fff-80f1-4034-9f43-873a97e1bed9
+
+	column ReasonID
+		dataType: string
+		lineageTag: 29b262ab-cb88-4700-ab65-e81547cdbcfa
+		summarizeBy: none
+		sourceColumn: ReasonID
+
+	column Reason
+		dataType: string
+		lineageTag: dee135fc-226b-4721-9562-7b96fdd6aba3
+		summarizeBy: none
+		sourceColumn: Reason
+
+	column Category
+		dataType: string
+		lineageTag: 3490cc9a-952f-40ac-986e-8e4e77e54db4
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition DimDowntimeReason = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimDowntimeReason.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ReasonID", type text}, {"Reason", type text}, {"Category", type text}}, "en-US")
+				in
+				    Typed
+

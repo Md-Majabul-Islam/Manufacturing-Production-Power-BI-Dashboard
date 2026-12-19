@@ -1,0 +1,77 @@
+table DimDate
+	lineageTag: eef50b59-19f0-4d2a-8fa9-c07a3cd8788f
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		lineageTag: 9fa98412-8c73-4809-9a23-04795326115f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: f98ec602-e234-4ac5-921d-f0509b31cb4b
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		lineageTag: 19c5fbb8-66ed-45d4-a427-41253ad6fc2e
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 495f939e-011a-49ad-83c2-3eb56ce6577f
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNo
+		dataType: int64
+		lineageTag: 8ae1c343-20ae-4773-8dfb-dbfe418d2a17
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column MonthName
+		dataType: string
+		lineageTag: f3904c90-6bb0-4a21-938c-8988a5db14df
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+	column YearMonth
+		dataType: string
+		lineageTag: a6329715-6395-449a-a3d1-f1dd3bdc053a
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column WeekNo
+		dataType: int64
+		lineageTag: 8ad08c8d-b876-4a5a-8f62-8495e86fd262
+		summarizeBy: none
+		sourceColumn: WeekNo
+
+	column DayName
+		dataType: string
+		lineageTag: c1a29f70-2cd5-4764-8f07-e695e85d198c
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column IsWeekend
+		dataType: boolean
+		lineageTag: 9a0b27c1-e41b-469c-9746-78fd76c73639
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"WeekNo", Int64.Type}, {"DayName", type text}, {"IsWeekend", type logical}}, "en-US")
+				in
+				    Typed
+

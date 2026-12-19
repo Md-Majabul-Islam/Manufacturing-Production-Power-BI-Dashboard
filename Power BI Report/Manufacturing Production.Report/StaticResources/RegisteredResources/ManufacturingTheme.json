@@ -1,0 +1,44 @@
+{
+  "name": "Manufacturing",
+  "dataColors": [
+    "#0FA3B1",
+    "#1B2A41",
+    "#F2A541",
+    "#E4572E",
+    "#7768AE",
+    "#3BB273",
+    "#4E8098",
+    "#B5BAC1"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#0FA3B1",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "preset": "BottomRight"
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1B2A41"
+              }
+            },
+            "fontSize": 12,
+            "bold": true
+          }
+        ]
+      }
+    }
+  }
+}

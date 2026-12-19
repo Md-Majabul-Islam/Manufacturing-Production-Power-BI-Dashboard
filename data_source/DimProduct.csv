@@ -1,0 +1,13 @@
+ProductID,ProductName,Category,IdealCycleTimeSec,UnitCostUSD,UnitPriceUSD
+PR001,Plastic Bottle 500ml,Packaging,4,0.08,0.15
+PR002,Plastic Bottle 1L,Packaging,5,0.12,0.22
+PR003,Food Container,Packaging,6,0.18,0.35
+PR004,PVC Pipe 1in,Pipes,12,0.9,1.6
+PR005,PVC Pipe 2in,Pipes,15,1.4,2.5
+PR006,Pipe Fitting,Pipes,8,0.3,0.6
+PR007,Plastic Chair,Furniture,45,4.5,8.0
+PR008,Plastic Table,Furniture,70,9.0,16.0
+PR009,Storage Box,Household,25,1.8,3.4
+PR010,Bucket 10L,Household,18,1.1,2.1
+PR011,Mug,Household,7,0.25,0.5
+PR012,Crate,Industrial,30,3.2,5.8

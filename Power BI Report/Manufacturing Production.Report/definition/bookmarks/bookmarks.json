@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "grp_mix",
+      "displayName": "Product Mix View",
+      "children": [
+        "bm_mix_a",
+        "bm_mix_b"
+      ]
+    },
+    {
+      "name": "grp_trend",
+      "displayName": "OEE Trend View",
+      "children": [
+        "bm_trend_a",
+        "bm_trend_b"
+      ]
+    }
+  ]
+}

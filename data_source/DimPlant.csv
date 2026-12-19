@@ -1,0 +1,4 @@
+PlantID,PlantName,City,Region,CapacityUnitsPerDay
+PL01,Gazipur Plant,Gazipur,Dhaka,42000
+PL02,Narayanganj Plant,Narayanganj,Dhaka,30000
+PL03,Chattogram Plant,Chattogram,Chattogram,36000
